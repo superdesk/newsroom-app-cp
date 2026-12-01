@@ -15,7 +15,7 @@ aiofiles==24.1.0
     #   quart-uploads
 aiohappyeyeballs==2.6.1
     # via aiohttp
-aiohttp==3.14.1
+aiohttp==3.14.4
     # via
     #   aiobotocore
     #   elasticsearch
@@ -27,6 +27,8 @@ amqp==5.3.1
     # via kombu
 annotated-types==0.7.0
     # via pydantic
+anyio==4.14.2
+    # via httpx
 arabic-reshaper==3.0.0
     # via xhtml2pdf
 arrow==1.3.0
@@ -71,6 +73,8 @@ botocore==1.37.3
     #   aiobotocore
     #   boto3
     #   s3transfer
+cachecontrol==0.14.4
+    # via firebase-admin
 cachelib==0.13.0
     # via flask-caching
 cachetools==5.5.2
@@ -81,16 +85,18 @@ celery[redis]==5.6.3
     # via
     #   celery-redbeat
     #   superdesk-core
-celery-redbeat==2.3.3
+celery-redbeat==2.4.2
     # via -r requirements.in
 cerberus==1.3.7
     # via
     #   eve
     #   superdesk-core
-certifi==2025.8.3
+certifi==2026.10.19
     # via
     #   elastic-apm
     #   elasticsearch
+    #   httpcore
+    #   httpx
     #   requests
     #   sentry-sdk
 cffi==2.0.0
@@ -120,12 +126,13 @@ click-repl==0.3.0
     # via celery
 croniter==6.0.0
     # via superdesk-core
-cryptography==48.0.1
+cryptography==50.0.0
     # via
     #   authlib
     #   jwcrypto
     #   pyhanko
     #   pyhanko-certvalidator
+    #   pyjwt
 cssselect2==0.8.0
     # via svglib
 deepdiff==8.6.2
@@ -154,11 +161,14 @@ eve-elastic @ git+https://github.com/superdesk/eve-elastic@async
     # via superdesk-core
 exceptiongroup==1.3.0
     # via
+    #   anyio
     #   celery
     #   hypercorn
     #   taskgroup
 feedparser==6.0.11
     # via superdesk-core
+firebase-admin==7.5.0
+    # via newsroom-core
 flask==3.1.3
     # via
     #   flask-caching
@@ -180,27 +190,70 @@ frozenlist==1.7.0
     #   aiosignal
 future==1.0.0
     # via python-twitter
+google-api-core[grpc]==2.33.0
+    # via
+    #   firebase-admin
+    #   google-cloud-core
+    #   google-cloud-firestore
+    #   google-cloud-storage
 google-auth==2.29.0
-    # via newsroom-core
+    # via
+    #   google-api-core
+    #   google-cloud-core
+    #   google-cloud-firestore
+    #   google-cloud-storage
+    #   newsroom-core
+google-cloud-core==2.6.0
+    # via
+    #   google-cloud-firestore
+    #   google-cloud-storage
+google-cloud-firestore==2.28.0
+    # via firebase-admin
+google-cloud-storage==3.13.0
+    # via firebase-admin
+google-crc32c==1.8.0
+    # via
+    #   google-cloud-storage
+    #   google-resumable-media
+google-resumable-media==2.10.0
+    # via google-cloud-storage
+googleapis-common-protos==1.75.0
+    # via
+    #   google-api-core
+    #   grpcio-status
+grpcio==1.83.0
+    # via
+    #   google-api-core
+    #   google-cloud-firestore
+    #   grpcio-status
+grpcio-status==1.83.0
+    # via google-api-core
 h11==0.16.0
     # via
+    #   httpcore
     #   hypercorn
     #   wsproto
-h2==4.3.0
-    # via hypercorn
+h2==4.4.1
+    # via
+    #   httpx
+    #   hypercorn
 hachoir==3.3.0
     # via superdesk-core
 hermescache==1.0.0
     # via superdesk-core
 honcho==2.0.0
     # via newsroom-core
-hpack==4.1.0
+hpack==4.2.0
     # via h2
 html5lib==1.1
     # via xhtml2pdf
-httplib2==0.22.0
+httpcore==1.0.9
+    # via httpx
+httplib2==0.32.0
     # via oauth2client
-hypercorn==0.17.3
+httpx[http2]==0.28.1
+    # via firebase-admin
+hypercorn==0.18.0
     # via
     #   newsroom-core
     #   quart
@@ -210,7 +263,9 @@ icalendar==5.0.13
     # via superdesk-planning
 idna==3.15
     # via
+    #   anyio
     #   email-validator
+    #   httpx
     #   requests
     #   yarl
 isodate==0.7.2
@@ -229,7 +284,7 @@ jmespath==1.0.1
     #   aiobotocore
     #   boto3
     #   botocore
-jwcrypto==1.5.6
+jwcrypto==1.5.7
     # via
     #   flask-oidc-ex
     #   python-jwt
@@ -257,13 +312,17 @@ markupsafe==3.0.2
     #   wtforms
 motor==3.7.1
     # via superdesk-core
+msgpack==1.2.3
+    # via cachecontrol
 multidict==6.6.4
     # via
     #   aiobotocore
     #   aiohttp
     #   yarl
-newsroom-core @ git+https://github.com/superdesk/newsroom-core.git@v3.0.6
-    # via -r requirements.in
+newsroom-core[firebase] @ git+https://github.com/superdesk/newsroom-core.git@v3.2.0-rc1
+    # via
+    #   -r requirements.in
+    #   newsroom-core
 oauth2client==4.1.3
     # via flask-oidc-ex
 oauthlib==3.3.1
@@ -287,7 +346,18 @@ propcache==0.3.2
     # via
     #   aiohttp
     #   yarl
-pyasn1==0.6.3
+proto-plus==1.28.2
+    # via
+    #   google-api-core
+    #   google-cloud-firestore
+protobuf==7.35.1
+    # via
+    #   google-api-core
+    #   google-cloud-firestore
+    #   googleapis-common-protos
+    #   grpcio-status
+    #   proto-plus
+pyasn1==0.6.5
     # via
     #   ldap3
     #   oauth2client
@@ -309,8 +379,10 @@ pyhanko-certvalidator==0.27.0
     # via
     #   pyhanko
     #   xhtml2pdf
-pyjwt==2.10.1
-    # via superdesk-core
+pyjwt[crypto]==2.10.1
+    # via
+    #   firebase-admin
+    #   superdesk-core
 pymemcache==4.0.0
     # via superdesk-core
 pymongo==4.9.2
@@ -322,7 +394,7 @@ pyparsing==3.2.3
     # via
     #   httplib2
     #   pyrtf3
-pypdf==6.13.3
+pypdf==6.21.4
     # via xhtml2pdf
 pyrtf3==0.47.5
     # via newsroom-core
@@ -394,6 +466,9 @@ reportlab==4.4.3
     #   xhtml2pdf
 requests==2.33.0
     # via
+    #   cachecontrol
+    #   google-api-core
+    #   google-cloud-storage
     #   pyhanko
     #   pyhanko-certvalidator
     #   python-twitter
@@ -420,7 +495,7 @@ six==1.17.0
     #   oauth2client
     #   python-bidi
     #   python-dateutil
-superdesk-core @ git+https://github.com/superdesk/superdesk-core.git@v3.0.0-alpha.9
+superdesk-core @ git+https://github.com/superdesk/superdesk-core.git@v3.0.0-alpha.11
     # via newsroom-core
 superdesk-planning @ git+https://github.com/superdesk/superdesk-planning.git@v3.0.0-alpha.1
     # via newsroom-core
@@ -446,9 +521,11 @@ typing-extensions==4.14.1
     # via
     #   aiohttp
     #   aiosignal
+    #   anyio
     #   asgiref
     #   cryptography
     #   exceptiongroup
+    #   grpcio
     #   hypercorn
     #   jwcrypto
     #   multidict
@@ -492,7 +569,7 @@ webencodings==0.5.1
     #   tinycss2
 websockets==16.0
     # via superdesk-core
-werkzeug==3.1.6
+werkzeug==3.1.9
     # via
     #   flask
     #   quart
@@ -513,7 +590,7 @@ xmlsec==1.3.14
     # via
     #   python3-saml
     #   superdesk-core
-yarl==1.20.1
+yarl==1.25.1
     # via aiohttp
 
 # The following packages are considered to be unsafe in a requirements file:
